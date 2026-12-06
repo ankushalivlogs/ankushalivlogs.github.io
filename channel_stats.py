@@ -6,14 +6,17 @@ OUT = Path(__file__).parent / "data/channel.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128.0.0.0 Safari/537.36"
 
 def main():
-    # YouTube serves a few page layouts at random; match the number in any of them, retry if none had it
-    for _ in range(4):
-        req = urllib.request.Request("https://www.youtube.com/@Ankushali_Vlogs?hl=en", headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9", "Cookie": "CONSENT=YES+cb"})
+    # The channel page often comes without the number for the robot; our own watch pages show it too
+    ids = [json.loads(l)["id"] for l in (OUT.parent / "raw.jsonl").read_text(encoding="utf-8").splitlines()[:3] if l.strip()]
+    urls = ["https://www.youtube.com/@Ankushali_Vlogs?hl=en"] * 2 + [f"https://www.youtube.com/watch?v={i}&hl=en" for i in ids]
+    subs = vids = None
+    for u in urls:
+        req = urllib.request.Request(u, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9", "Cookie": "CONSENT=YES+cb"})
         h = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
         subs = re.search(r'"([\d.,]+[KM]?) subscribers?"', h)
-        vids = re.search(r'"content":"([\d,]+) videos"', h)
+        vids = vids or re.search(r'"content":"([\d,]+) videos"', h)
         if subs: break
-        time.sleep(5)
+        time.sleep(3)
     if not subs:
         raise RuntimeError("subscriber count not found")
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
