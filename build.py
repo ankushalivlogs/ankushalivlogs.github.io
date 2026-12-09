@@ -151,11 +151,16 @@ document.querySelectorAll('[data-copy]').forEach(function(a){a.onclick=function(
 </script>"""
 
 def mbar_default(r):
-    return f'<nav class="mbar" aria-label="Quick actions"><a class="s" href="{r}index.html#vlogs">&#9654; Watch vlogs</a><a class="p" href="{r}index.html#products">&#128717; Shop our picks</a></nav>'
+    return f'<nav class="mbar" aria-label="Quick actions"><a class="s" href="{r}./#vlogs">&#9654; Watch vlogs</a><a class="p" href="{r}./#products">&#128717; Shop our picks</a></nav>'
 
 def page(title, body, depth=0, desc=None, path="", image=None, ld=None, kind="website", published=None, mbar=None, extra_js=""):
     r = "../" * depth
+    sfx = " | " + SITE["name"]
+    if len(title) > 65 and title.endswith(sfx):  # Google shows the site name anyway; keep the words that matter
+        title = title[:-len(sfx)]
     desc = desc or "Parenting tips and honest guides, plus the baby, home and everyday products we use, as seen in the Ankushali Vlogs family vlogs."
+    if len(desc) > 160:
+        desc = desc[:157].rsplit(" ", 1)[0].rstrip(",;:-") + "…"
     url = f"{SITE['url']}/{path}"
     image = image or f"{SITE['url']}/og.png"
     ldj = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
@@ -176,9 +181,9 @@ def page(title, body, depth=0, desc=None, path="", image=None, ld=None, kind="we
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="{r}style.css"></head><body>
-<div class="topbar">&#127873; Honest picks from our family vlogs &middot; <a href="{r}index.html#products">See what we use &rarr;</a></div>
-<header><a class="brand" href="{r}index.html">{esc(SITE['name'])}</a>
-<nav><a href="{r}index.html#vlogs">Vlogs</a><a href="{r}index.html#products">Products</a><a href="{r}articles.html">Articles</a>
+<div class="topbar">&#127873; Honest picks from our family vlogs &middot; <a href="{r}./#products">See what we use &rarr;</a></div>
+<header><a class="brand" href="{r}./">{esc(SITE['name'])}</a>
+<nav><a href="{r}./#vlogs">Vlogs</a><a href="{r}./#products">Products</a><a href="{r}articles.html">Articles</a>
 <a class="soc" href="{SITE['instagram']}" aria-label="Instagram" target="_blank" rel="noopener">{ICO_IG}</a>
 <a class="soc" href="{SITE['facebook']}" aria-label="Facebook" target="_blank" rel="noopener">{ICO_FB}</a></nav>
 <a class="navbtn" href="{SITE['youtube']}">Subscribe</a></header>
@@ -188,7 +193,7 @@ def page(title, body, depth=0, desc=None, path="", image=None, ld=None, kind="we
 <div class="btns"><a class="gbtn shine" href="{SITE['youtube']}">Subscribe on YouTube</a><a class="ghost" href="{SITE['instagram']}">Instagram</a><a class="ghost" href="{SITE['facebook']}">Facebook</a></div></section>
 {WAVE}
 <footer><div class="fgrid"><div><div class="brand">{esc(SITE['name'])}</div><p>{esc(SITE['tagline'])}</p></div>
-<div><h5>Explore</h5><a href="{r}index.html#vlogs">Vlogs</a><a href="{r}index.html#products">Products</a><a href="{r}videos.html">All videos</a><a href="{r}articles.html">Articles</a><a href="{r}media-kit.html">For brands (media kit)</a><a href="{r}feed.xml">RSS feed</a></div>
+<div><h5>Explore</h5><a href="{r}./#vlogs">Vlogs</a><a href="{r}./#products">Products</a><a href="{r}videos.html">All videos</a><a href="{r}articles.html">Articles</a><a href="{r}media-kit.html">For brands (media kit)</a><a href="{r}feed.xml">RSS feed</a></div>
 <div><h5>Shop by category</h5>{catlinks}</div>
 <div><h5>Follow</h5><a href="{SITE['youtube']}">YouTube</a><a href="{SITE['instagram']}">Instagram</a><a href="{SITE['facebook']}">Facebook</a></div></div>
 <p class="fine">As an Amazon Associate we earn from qualifying purchases. Product links are affiliate links; they cost you nothing extra. Shared from our own experience, not medical advice: please check with your doctor for health questions.</p>
@@ -441,6 +446,7 @@ addEventListener('hashchange',show);show()</script>""")
         path="articles.html", ld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Parenting articles", "url": SITE["url"] + "/articles.html"}]), encoding="utf-8")
 
     urls = [SITE["url"] + "/", SITE["url"] + "/articles.html", SITE["url"] + "/media-kit.html"]
+    lastmod = {}  # only dates we actually know; Google ignores lastmod that is always "today"
 
     # ---- ARTICLES -----------------------------------------------------------------------------------------
     for a in arts:
@@ -464,6 +470,7 @@ addEventListener('hashchange',show);show()</script>""")
                   {"@type": "ListItem", "position": 3, "name": a["title"], "item": f"{SITE['url']}/{path}"}]}]
         (OUT / path).write_text(page(f"{a['title']} | {SITE['name']}", b, 1, desc=d, path=path, image=photo, ld=ld, kind="article", published=a["date"]), encoding="utf-8")
         urls.append(f"{SITE['url']}/{path}")
+        lastmod[urls[-1]] = a["date"]
 
     # ---- CATEGORY PAGES -----------------------------------------------------------------------------------
     for (label, icon), ps in groups:
@@ -473,7 +480,7 @@ addEventListener('hashchange',show);show()</script>""")
         arts_html = (f'<section class="related"><h2>Guides to read first</h2><div class="grid">{"".join(acard(a, "../articles/") for a in arts if a["slug"] in arts_here)}</div></section>' if arts_here else "")
         others = "".join(f'<a class="chip" href="{slug(l)}.html">{i} {esc(l)}</a>' for (l, i), _ in groups if l != label)
         checklist = "".join(f"<li>{esc(c)}</li>" for c in check)
-        b = (f'<main class="catpage"><p class="crumb"><a href="../index.html">Home</a> &rsaquo; <a href="../index.html#products">Products</a> &rsaquo; {esc(label)}</p>'
+        b = (f'<main class="catpage"><p class="crumb"><a href="../">Home</a> &rsaquo; <a href="../#products">Products</a> &rsaquo; {esc(label)}</p>'
              f'<div class="cathead"><span class="ti">{icon}</span><div><h1>Best {esc(label)} We Use</h1><p class="lead2">{esc(intro)}</p></div></div>'
              f'<div class="grid pgrid">{"".join(prod_card(p, "../", False, False) for p in ps)}</div>'
              f'<section class="panel"><h2>Before you buy: {esc(label.lower())} checklist</h2><ul class="checklist">{checklist}</ul></section>{arts_html}'
@@ -489,6 +496,7 @@ addEventListener('hashchange',show);show()</script>""")
         urls.append(f"{SITE['url']}/{path}")
 
     # ---- PRODUCT PAGES ------------------------------------------------------------------------------------
+    names = [x["name"] for x in plist]  # two products called the same thing get their store listing name in the title
     for p in plist:
         label, icon = p["cat"]
         intro, check = CAT_INFO.get(label, CAT_INFO["More Finds"])
@@ -503,7 +511,7 @@ addEventListener('hashchange',show);show()</script>""")
         listing = f'<p class="listing"><b>Listing on {p["store"] or "the store"}:</b> {esc(p["title"] if len(p["title"]) < 130 else p["title"][:130].rsplit(" ", 1)[0] + "…")}</p>' if p["title"] and p["title"].lower() != p["name"].lower() else ""
         big = thumb(p["img"], p["name"], 760).replace('loading="lazy"', 'fetchpriority="high"')
         buy = f'<a class="buy lg" href="{esc(p["link"])}" rel="sponsored noopener" target="_blank">{buy_text(p)} &rarr;</a>'
-        b = (f'<main class="prodpage"><p class="crumb"><a href="../index.html">Home</a> &rsaquo; <a href="../category/{slug(label)}.html">{esc(label)}</a> &rsaquo; {esc(p["name"])}</p>'
+        b = (f'<main class="prodpage"><p class="crumb"><a href="../">Home</a> &rsaquo; <a href="../category/{slug(label)}.html">{esc(label)}</a> &rsaquo; {esc(p["name"])}</p>'
              f'<div class="pp"><div class="bigimg">{big}</div><div class="pinfo"><span class="tag">{icon} {esc(label)}</span><h1>{esc(p["name"])}</h1>'
              f'<p class="seen">&#9654; {"Featured in %d of our vlogs" % p["nv"] if p["nv"] > 1 else "Seen in one of our vlogs"}</p>{listing}'
              f'<div class="buyrow">{buy}</div><p class="aff">Affiliate link: we may earn a small commission at no extra cost to you.</p>{share_box(p["name"] + " | " + SITE["name"], path)}'
@@ -514,9 +522,10 @@ addEventListener('hashchange',show);show()</script>""")
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE["url"] + "/"},
                 {"@type": "ListItem", "position": 2, "name": label, "item": f"{SITE['url']}/category/{slug(label)}.html"},
                 {"@type": "ListItem", "position": 3, "name": p["name"], "item": f"{SITE['url']}/{path}"}]}]
+        nm = p["title"][:45].rsplit(" ", 1)[0] if names.count(p["name"]) > 1 and p["title"] else p["name"]
         mb = f'<nav class="mbar" aria-label="Buy"><a class="p" href="{esc(p["link"])}" rel="sponsored noopener" target="_blank">{buy_text(p)} &rarr;</a></nav>'
-        (OUT / path).write_text(page(f"{p['name']}: Where We Used It & What To Check | {SITE['name']}", b, 1,
-            desc=f"{p['name']} as seen in our family vlogs. Watch it in use, read our buying checklist and check the price on {p['store'] or 'the store'}.", path=path,
+        (OUT / path).write_text(page(f"{nm}: Where We Used It & What To Check | {SITE['name']}", b, 1,
+            desc=f"{nm} as seen in our family vlogs. Watch it in use, read our buying checklist and check the price on {p['store'] or 'the store'}.", path=path,
             image=shrink(p["img"], 760) if p["img"] else None, ld=ld, mbar=mb), encoding="utf-8")
         urls.append(f"{SITE['url']}/{path}")
 
@@ -542,7 +551,7 @@ addEventListener('hashchange',show);show()</script>""")
     for i, v in enumerate(vids):
         path = f"videos/{v['id']}.html"
         text = clean_desc(v.get("description"))
-        desc = (" ".join(text)[:155].rsplit(" ", 1)[0] if text else
+        desc = (" ".join(text)[:155].rsplit(" ", 1)[0] if len(" ".join(text)) >= 80 else
                 f"Watch {v['title']} from the Ankushali Vlogs family channel, and see the products we use in it.")
         prods = [pbylink[l] for l in dict.fromkeys(v["plinks"]) if l in pbylink]
         prods_html = (f'<section class="related"><h2>Products in this video</h2><div class="grid pgrid">{"".join(prod_card(x, "../", False, False) for x in prods)}</div></section>' if prods else "")
@@ -551,7 +560,7 @@ addEventListener('hashchange',show);show()</script>""")
         stats = " &middot; ".join(x for x in (f'{v["view_count"]:,} views' if v["view_count"] else "", f'{v["like_count"]:,} likes' if v.get("like_count") else "") if x)
         body_text = "".join(f"<p>{esc(l)}</p>" for l in text[:8])
         yt = v["webpage_url"]
-        b = (f'<main class="vidpage"><p class="crumb"><a href="../index.html">Home</a> &rsaquo; <a href="../videos.html">Videos</a> &rsaquo; {esc(v["title"][:60])}</p>'
+        b = (f'<main class="vidpage"><p class="crumb"><a href="../">Home</a> &rsaquo; <a href="../videos.html">Videos</a> &rsaquo; {esc(v["title"][:60])}</p>'
              f'<h1>{esc(v["title"])}</h1><small>{"Short" if v["short"] else "Video"} &middot; <time datetime="{v["upload_date"][:4]}-{v["upload_date"][4:6]}-{v["upload_date"][6:]}">{nice(v["upload_date"])}</time>{" &middot; " + stats if stats else ""}</small>'
              f'<div class="vwrap{" short" if v["short"] else ""}" data-id="{v["id"]}"><button type="button" class="lite" aria-label="Play video: {esc(v["title"])}"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" width="480" height="360" fetchpriority="high"><span class="play" aria-hidden="true"></span></button></div>'
              f'<div class="vbtns"><a class="gbtn shine" href="{esc(yt)}" rel="noopener" target="_blank">&#9654; Watch on YouTube</a><a class="ghost" href="{esc(SUB)}" rel="noopener" target="_blank">Subscribe &amp; get new videos</a></div>'
@@ -573,6 +582,7 @@ addEventListener('hashchange',show);show()</script>""")
         (OUT / path).write_text(page(t, b, 1, desc=desc, path=path, image=f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",
             ld=ld, kind="video.other", mbar=mb, extra_js=js), encoding="utf-8")
         urls.append(f"{SITE['url']}/{path}")
+        lastmod[urls[-1]] = f"{v['upload_date'][:4]}-{v['upload_date'][4:6]}-{v['upload_date'][6:]}"
 
     vl_html = ('<main><h1 class="ptitle">All our videos &amp; shorts</h1><p class="sub">Watch every Ankushali Vlogs video, with the products we use in each one.</p>'
                f'<div class="grid vgrid">{"".join(vmini(x, "videos/") for x in vids)}</div></main>')
@@ -582,9 +592,8 @@ addEventListener('hashchange',show);show()</script>""")
     urls.insert(1, SITE["url"] + "/videos.html")
 
     # ---- feed, sitemap, robots, 404 -----------------------------------------------------------------------
-    today = datetime.date.today().isoformat()
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+        + "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{lastmod[u]}</lastmod>" if u in lastmod else "") + "</url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE['url']}/sitemap.xml\n", encoding="utf-8")
     items = "".join(f"<item><title>{esc(a['title'])}</title><link>{SITE['url']}/articles/{a['slug']}.html</link><guid>{SITE['url']}/articles/{a['slug']}.html</guid>"
                     f"<pubDate>{datetime.datetime.strptime(a['date'], '%Y-%m-%d').strftime('%a, %d %b %Y 06:00:00 +0530')}</pubDate><description>{esc(a['desc'] or a['excerpt'][:200])}</description></item>" for a in arts)
