@@ -32,23 +32,23 @@ For Ankur and Vaishali. Built on 9 Dec 2026 from the channel's own numbers (97 v
 5. **Call to action:** comment a word to get the link (`FOOD`, `SLEEP`), then reply to every comment with the article link. Replies in the first hour push the Reel further.
 6. **Post the same video on YouTube Shorts**, with the same first line as the title and the article link as the first line of the description.
 
-## 10 Reels, one per article (an article goes live each day, 9-18 Dec)
+## 10 Reels, one per article (articles go live Mon/Wed/Fri, max 3 a week, 9-30 Dec)
 Link pattern: `https://ankushalivlogs.github.io/articles/<slug>.html`
 
 | Date | Reel idea (Kushu on camera) | On-screen hook | Caption first line | Hashtags | Article slug |
 |---|---|---|---|---|---|
 | 9 Dec | Kushu's full day of meals, 6 quick cuts | "1 saal ke baby ka pura din ka khana 🍽️" | 1 saal ke bacche ko kya khilayein? Full day Indian diet plan | #babyfoodindia #1yearbabyfood #indianmom #toddlermeals | 1-saal-ke-bacche-ko-kya-khilayein-indian-diet-plan |
-| 10 Dec | Night routine in 20 seconds: dinner, wash, book, lights off | "Neend bigad gayi? Yeh 20-minute routine try karo" | 1 saal ke baad baby ki neend kyu bigadti hai | #babysleep #sleepregression #indianparents #toddlersleep | 1-saal-ke-baad-neend-kyu-bigad-gayi-sleep-regression |
-| 11 Dec | Kushu walking and falling, papa wrapping table corners with a dupatta | "Rs 0 mein ghar baby-safe 🏠" | Baby chalna seekh raha hai? Ghar safe kaise karein bina kharche | #babyproofing #babyfirststeps #indianmom #toddlersafety | baby-chalna-girna-chot-ghar-safe-kaise-karein |
-| 12 Dec | Mumma narrating while cooking, Kushu pointing and babbling | "Baby bolta nahi? Yeh galti mat karo" | Mera baby kuch nahi bolta: 1 saal par bolna kitna normal hai | #babyspeech #toddlertalk #indianparenting #babymilestones | mera-baby-kuch-nahi-bolta-1-saal-speech-milestones |
-| 13 Dec | Funny: Kushu throws the katori; mumma sits down calmly at eye level | "Tantrum = badmaashi? Nahi!" | Baby tantrum aur cheeze phekna: 1-2 saal ke bacche ko kaise sambhalein | #toddlertantrums #gentleparenting #indianmom #momlife | baby-tantrum-maarna-cheeze-phekna-kaise-sambhalein |
-| 14 Dec | The "bukhar box": thermometer, ORS, doctor's number | "Raat ko bukhar? Pehle yeh dabba banao" | Baby ko bukhar: ghar par kab sambhalein, doctor kab | #babyfever #babycare #indianparents #newmom | baby-bukhar-sardi-khansi-ghar-par-kab-doctor-kab |
-| 15 Dec | Funny husband-wife bit: papa's Rs 2000 toy vs Kushu playing with a steel dabba | "Rs 2000 ka khilona vs Rs 0 ka dabba 😂" | Middle class parenting: baby ka kharcha kam, pyaar zyada | #middleclassparents #babybudget #husbandwifecomedy #indianfamily | middle-class-parenting-budget-baby-kharcha-kam |
-| 16 Dec | Kushu with a steel dabba and a water mug instead of a phone | "Phone ke bina 20 minute busy 📵" | Phone ke bina baby ko kaise sambhalein: screen free ideas | #screenfreekids #toddleractivities #indianmom #babyplayideas | screen-time-phone-bina-baby-ko-kaise-sambhalein |
-| 17 Dec | Dadi: "abhi tak diaper?" Mumma counts the 5 signs | "1 saal par potty training? Ruko!" | Potty training 1 saal par? Pehle yeh 5 signs dekho | #pottytraining #toddlerlife #indianparents #momtips | potty-training-1-saal-par-jaldi-mat-karo |
-| 18 Dec | Funny skit: dadi vs mumma on ghutti, ending with the polite script | "Dadi vs Doctor 😂 jhagda khatam" | Dadi nani vs doctor: parenting jhagda kaise suljhayein | #jointfamily #saasbahu #indianparenting #funnyfamily | dadi-nani-vs-doctor-parenting-jhagda-kaise-suljhaye |
+| 11 Dec | Night routine in 20 seconds: dinner, wash, book, lights off | "Neend bigad gayi? Yeh 20-minute routine try karo" | 1 saal ke baad baby ki neend kyu bigadti hai | #babysleep #sleepregression #indianparents #toddlersleep | 1-saal-ke-baad-neend-kyu-bigad-gayi-sleep-regression |
+| 14 Dec | Kushu walking and falling, papa wrapping table corners with a dupatta | "Rs 0 mein ghar baby-safe 🏠" | Baby chalna seekh raha hai? Ghar safe kaise karein bina kharche | #babyproofing #babyfirststeps #indianmom #toddlersafety | baby-chalna-girna-chot-ghar-safe-kaise-karein |
+| 16 Dec | Mumma narrating while cooking, Kushu pointing and babbling | "Baby bolta nahi? Yeh galti mat karo" | Mera baby kuch nahi bolta: 1 saal par bolna kitna normal hai | #babyspeech #toddlertalk #indianparenting #babymilestones | mera-baby-kuch-nahi-bolta-1-saal-speech-milestones |
+| 18 Dec | Funny: Kushu throws the katori; mumma sits down calmly at eye level | "Tantrum = badmaashi? Nahi!" | Baby tantrum aur cheeze phekna: 1-2 saal ke bacche ko kaise sambhalein | #toddlertantrums #gentleparenting #indianmom #momlife | baby-tantrum-maarna-cheeze-phekna-kaise-sambhalein |
+| 21 Dec | The "bukhar box": thermometer, ORS, doctor's number | "Raat ko bukhar? Pehle yeh dabba banao" | Baby ko bukhar: ghar par kab sambhalein, doctor kab | #babyfever #babycare #indianparents #newmom | baby-bukhar-sardi-khansi-ghar-par-kab-doctor-kab |
+| 23 Dec | Funny husband-wife bit: papa's Rs 2000 toy vs Kushu playing with a steel dabba | "Rs 2000 ka khilona vs Rs 0 ka dabba 😂" | Middle class parenting: baby ka kharcha kam, pyaar zyada | #middleclassparents #babybudget #husbandwifecomedy #indianfamily | middle-class-parenting-budget-baby-kharcha-kam |
+| 25 Dec | Kushu with a steel dabba and a water mug instead of a phone | "Phone ke bina 20 minute busy 📵" | Phone ke bina baby ko kaise sambhalein: screen free ideas | #screenfreekids #toddleractivities #indianmom #babyplayideas | screen-time-phone-bina-baby-ko-kaise-sambhalein |
+| 28 Dec | Dadi: "abhi tak diaper?" Mumma counts the 5 signs | "1 saal par potty training? Ruko!" | Potty training 1 saal par? Pehle yeh 5 signs dekho | #pottytraining #toddlerlife #indianparents #momtips | potty-training-1-saal-par-jaldi-mat-karo |
+| 30 Dec | Funny skit: dadi vs mumma on ghutti, ending with the polite script | "Dadi vs Doctor 😂 jhagda khatam" | Dadi nani vs doctor: parenting jhagda kaise suljhayein | #jointfamily #saasbahu #indianparenting #funnyfamily | dadi-nani-vs-doctor-parenting-jhagda-kaise-suljhaye |
 
-The two skit Reels (15 and 18 Dec) match the channel's best-performing style, husband-wife and family comedy. Expect them to do best.
+The two skit Reels (23 and 30 Dec) match the channel's best-performing style, husband-wife and family comedy. Expect them to do best.
 
 ## YouTube fixes (5 minutes per video)
 - Rename the top old Shorts so the search phrase comes first. Example: `Wait for Father 😂` becomes `Baby Wait for Papa 😂 | Funny Baby Video`. Drop `#trending #viral #fyp`.

@@ -204,6 +204,14 @@ def posts():
     out = []
     ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
     today = os.environ.get("PREVIEW_ALL") and "9999" or datetime.datetime.now(ist).strftime("%Y-%m-%d")
+    wk = {}
+    for f in (ROOT / "posts").glob("*.md"):  # publishing pace: max 3 articles a week, never two days running
+        wk.setdefault(datetime.date.fromisoformat(f.stem[:10]).isocalendar()[:2], []).append(f.stem[:10])
+    days = sorted(x for v in wk.values() for x in v)
+    for k, v in wk.items():
+        if len(v) > 3 and min(v) >= "2026-12-09": print("WARNING: more than 3 articles in week", k, sorted(v))
+    for a, b in zip(days, days[1:]):
+        if b >= "2026-12-09" and (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days < 2: print("WARNING: articles on back-to-back days", a, b)
     for f in sorted((ROOT / "posts").glob("*.md"), reverse=True):
         if f.stem[:10] > today:  # scheduled for a future date: not published yet
             continue
