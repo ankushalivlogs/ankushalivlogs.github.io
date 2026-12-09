@@ -594,6 +594,7 @@ addEventListener('hashchange',show);show()</script>""")
     # ---- feed, sitemap, robots, 404 -----------------------------------------------------------------------
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{lastmod[u]}</lastmod>" if u in lastmod else "") + "</url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (OUT / "a5bc879473c44292b9b01b39cf58ed0c.txt").write_text("a5bc879473c44292b9b01b39cf58ed0c", encoding="utf-8")  # IndexNow key (Bing/Yandex), public by design
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE['url']}/sitemap.xml\n", encoding="utf-8")
     items = "".join(f"<item><title>{esc(a['title'])}</title><link>{SITE['url']}/articles/{a['slug']}.html</link><guid>{SITE['url']}/articles/{a['slug']}.html</guid>"
                     f"<pubDate>{datetime.datetime.strptime(a['date'], '%Y-%m-%d').strftime('%a, %d %b %Y 06:00:00 +0530')}</pubDate><description>{esc(a['desc'] or a['excerpt'][:200])}</description></item>" for a in arts)
