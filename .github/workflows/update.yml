@@ -20,6 +20,8 @@ jobs:
       - run: pip install markdown
       - run: python update.py
         env: { YT_API_KEY: "${{ secrets.YT_API_KEY }}" }
+      - run: python meta_stats.py
+        env: { META_TOKEN: "${{ secrets.META_TOKEN }}" }
       - run: python images.py
         continue-on-error: true   # Amazon sometimes blocks image lookups; cached photos are kept
       - run: python build.py

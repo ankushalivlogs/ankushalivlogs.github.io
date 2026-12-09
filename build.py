@@ -317,7 +317,12 @@ def main():
     except Exception:
         asof = ""
     subs_stat = f'<div class="stat"><b{subs_attr}>{subs}</b><small>Subscribers</small></div>' if subs else ""
-    asof_html = f'<p class="asof">Live numbers straight from our YouTube channel &middot; updated {asof}</p>' if asof else ""
+    soc = jload("data/social.json") if (ROOT / "data/social.json").exists() else {}
+    ig_f, fb_f = (soc.get("instagram") or {}).get("followers"), (soc.get("facebook") or {}).get("followers")
+    soc_stat = "".join(f'<div class="stat"><b data-n="{n}">{n:,}</b><small>{l}</small></div>' for n, l in ((ig_f, "Instagram followers"), (fb_f, "Facebook followers")) if isinstance(n, int))
+    reach = sum(n for n in (int(subs) if subs.isdigit() else None, ig_f, fb_f) if isinstance(n, int))
+    src = "YouTube, Instagram and Facebook" if soc_stat else "our YouTube channel"
+    asof_html = (f'<p class="asof">Live numbers straight from {src}' + (f' &middot; {reach:,} followers in total' if soc_stat else "") + f' &middot; updated {asof}</p>') if asof else ""
     long_v = [v for v in vids if not v["short"]]
 
     # ---- reusable cards
@@ -397,7 +402,7 @@ def main():
 <section class="hero"><div class="hcopy"><span class="pill">&#10024; For parents &amp; parents-to-be</span>
 <h1 class="split">{h1w}</h1><p class="lead">{esc(SITE['tagline'])}</p>
 <div class="btns"><a class="gbtn shine" href="#vlogs">Watch our vlogs</a><a class="ghost" href="#products">Shop our picks</a></div>
-<div class="strip">{subs_stat}<div class="stat"><b data-n="{len(plist)}">{len(plist)}</b><small>Products</small></div>
+<div class="strip">{subs_stat}{soc_stat}<div class="stat"><b data-n="{len(plist)}">{len(plist)}</b><small>Products</small></div>
 <div class="stat"><b data-n="{vcount}">{vcount}</b><small>Videos</small></div><div class="stat"><b data-n="{len(arts)}">{len(arts)}</b><small>Articles</small></div>
 <div class="stat"><b data-n="{total_views}">{total_views:,}</b><small>Views</small></div>
 <a class="gbtn" href="#products">Browse products</a></div>
