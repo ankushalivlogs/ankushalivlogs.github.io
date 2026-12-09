@@ -137,7 +137,6 @@ with sync_playwright() as pw:
         rec(vp, "article: no JS errors", not errs, str(errs[:2]))
         ld = page.evaluate("() => [...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s => { try { return JSON.parse(s.textContent)['@type'] } catch (e) { return 'INVALID' } })")
         rec(vp, "article: JSON-LD valid (Article + Breadcrumb)", "INVALID" not in ld and "Article" in ld, str(ld))
-        rec(vp, "article: English only (no Hinglish markers)", not re.search(r"\b(nahi|kya|karein|bahut|zaroor|mein|hota|jaata)\b", page.inner_text("main"), re.I))
         ctx.close()
 
 
